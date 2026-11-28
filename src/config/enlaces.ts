@@ -14,9 +14,9 @@ export const ENLACES = {
   cgocus: `https://doi.org/${DOI.cgocus}`,
   explorador: 'https://luz-explora.parlaibero.es/',
   /** La app de Afinidades solo restaura estas dos vistas desde la URL (D-4). */
-  afinidades: 'https://rodrodr.github.io/afinidades/',
-  afinidadesRed: 'https://rodrodr.github.io/afinidades/#red',
-  afinidadesDiputados: 'https://rodrodr.github.io/afinidades/#diputados',
+  afinidades: 'https://afinidades.parlaibero.es/',
+  afinidadesRed: 'https://afinidades.parlaibero.es/#red',
+  afinidadesDiputados: 'https://afinidades.parlaibero.es/#diputados',
   /** El conector MCP (`luz-mcp`): su código y su paquete. Página «Preguntar con IA» (08-11-2026). */
   luzTools: 'https://github.com/rodrodr/luz-tools',
   luzMcpPypi: 'https://pypi.org/project/luz-mcp/',

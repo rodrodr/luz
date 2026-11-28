@@ -26,7 +26,7 @@ DESTINO = AQUI / "instantaneas"
 DV = "https://dataverse.harvard.edu/api/datasets"
 DOIS = {"thqcmi": "doi:10.7910/DVN/THQCMI", "cgocus": "doi:10.7910/DVN/CGOCUS"}
 EXPLORADOR = "https://luz-explora.parlaibero.es/"
-AFINIDADES = "https://rodrodr.github.io/afinidades/"
+AFINIDADES = "https://afinidades.parlaibero.es/"
 AGENTE = "luz-site-exportador/0.1 (+https://luz-explora.parlaibero.es/)"
 CABECERAS = ("content-length", "content-type", "etag", "last-modified", "date")
 
