@@ -9,7 +9,7 @@ import { defineConfig, devices } from '@playwright/test';
  * integración continua, el Chromium que instala `npx playwright install chromium`.
  */
 const PUERTO = Number(process.env.PUERTO_PRUEBAS ?? 4322);
-const BASE = (process.env.BASE_PATH ?? '/luz').replace(/\/$/, '');
+const BASE = (process.env.BASE_PATH || '/').replace(/\/$/, '');
 const RAIZ = `http://localhost:${PUERTO}${BASE}/`;
 const CANAL = process.env.PW_CHANNEL ?? (process.env.CI ? undefined : 'chrome');
 

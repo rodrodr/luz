@@ -12,7 +12,7 @@ export const ENLACES = {
   /** Página del DOI: los botones van a la página del conjunto, nunca a archivos sueltos (08-11-2026: Dataverse ya no pide formulario, para que funcione el conector `luz-mcp`). */
   thqcmi: `https://doi.org/${DOI.thqcmi}`,
   cgocus: `https://doi.org/${DOI.cgocus}`,
-  explorador: 'https://rodrodr.github.io/luz_explorer/',
+  explorador: 'https://luz-explora.parlaibero.es/',
   /** La app de Afinidades solo restaura estas dos vistas desde la URL (D-4). */
   afinidades: 'https://rodrodr.github.io/afinidades/',
   afinidadesRed: 'https://rodrodr.github.io/afinidades/#red',
@@ -21,8 +21,8 @@ export const ENLACES = {
   luzTools: 'https://github.com/rodrodr/luz-tools',
   luzMcpPypi: 'https://pypi.org/project/luz-mcp/',
   /** Proyecto hermano, distinto (pie). */
-  parlaibero: 'https://rodrodr.github.io/parlaibero/',
-  /** D-21 (decidida, 23-09-2026): repositorio `luz` → rodrodr.github.io/luz/. El 08-11-2026 `luz_site` pasó a llamarse `luz` y
+  parlaibero: 'https://parlaibero.es/',
+  /** D-21 (decidida, 23-09-2026): repositorio `luz` → rodrodr.github.io/luz/; desde el 28-11-2026, luz.parlaibero.es. El 08-11-2026 `luz_site` pasó a llamarse `luz` y
    *  se publica con GitHub Actions (.github/workflows/pages.yml). */
   repositorio: 'https://github.com/rodrodr/luz',
   erratas: 'https://github.com/rodrodr/luz/issues',

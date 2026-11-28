@@ -6,7 +6,7 @@ import type { Lang } from './idiomas';
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-/** URL interna con la base del despliegue y barra final. `url('es', 'cortes/1931')` → `/luz/es/cortes/1931/` */
+/** URL interna con la base del despliegue y barra final. `url('es', 'cortes/1931')` → `/es/cortes/1931/` */
 export function url(lang: Lang, ruta = ''): string {
   const limpia = ruta.replace(/^\/|\/$/g, '');
   const [camino, ancla] = limpia.split('#');

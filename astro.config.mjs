@@ -6,10 +6,11 @@ import { existsSync } from 'node:fs';
 
 const HAY_INGLES = existsSync(new URL('./src/i18n/en.json', import.meta.url));
 
-// El sitio vivirá en una subruta de GitHub Pages (D-21: repositorio `luz` → rodrodr.github.io/luz/). Con dominio propio
-// basta cambiar estas dos variables en el despliegue: ningún enlace interno lleva la ruta escrita a mano (src/lib/rutas.ts).
-const SITE = process.env.SITE_URL ?? 'https://rodrodr.github.io';
-const BASE = process.env.BASE_PATH ?? '/luz';
+// El sitio vive en el dominio propio luz.parlaibero.es, en la raíz (28-11-2026; antes rodrodr.github.io/luz/, D-21).
+// SITE_URL y BASE_PATH llegan del despliegue (.github/workflows/pages.yml); estos son los valores por defecto.
+// Ningún enlace interno lleva la ruta escrita a mano (src/lib/rutas.ts).
+const SITE = process.env.SITE_URL ?? 'https://luz.parlaibero.es';
+const BASE = process.env.BASE_PATH || '/';
 
 export default defineConfig({
   site: SITE,
@@ -25,6 +26,6 @@ export default defineConfig({
     } } },
     // El catálogo de componentes (/<lengua>/componentes/) es una página de trabajo: fuera del mapa del sitio.
     // Las páginas inglesas entran cuando exista su copy (src/i18n/en.json); hasta entonces sirven el español prestado.
-    sitemap({ i18n: { defaultLocale: 'es', locales: { es: 'es', en: 'en' } }, filter: (pagina) => !/\/componentes\/$/.test(pagina) && (HAY_INGLES || !/\/en\//.test(pagina)) }),
+    sitemap({ i18n: { defaultLocale: 'es', locales: { es: 'es', en: 'en' } }, filter: (pagina) => pagina !== new URL(BASE.replace(/\/?$/, '/'), SITE).href && !/\/componentes\/$/.test(pagina) && (HAY_INGLES || !/\/en\//.test(pagina)) }),
   ],
 });

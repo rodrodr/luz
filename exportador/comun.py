@@ -262,7 +262,7 @@ class Instantanea:
             i = h.find(f'"{clave}":')
             return json.JSONDecoder().raw_decode(h, i + len(clave) + 3)[0] if i >= 0 else None
         man = ext("corpus_servido")
-        return {"url": "https://rodrodr.github.io/luz_explorer/", "cabeceras": {}, "md5": huella(CRITICA / "explorer_index_live.html", "md5"),
+        return {"url": "https://luz-explora.parlaibero.es/", "cabeceras": {}, "md5": huella(CRITICA / "explorer_index_live.html", "md5"),
                 "bytes": len(h.encode()), "corpus_servido": man, "bibliotecas_proyecto": ext("bibliotecas_proyecto"),
                 "fuente": (ext("fuente") or {}).get("fuente"), "trozos": [], "consultado": "2026-09-22"}
 

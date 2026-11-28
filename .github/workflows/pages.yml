@@ -1,4 +1,4 @@
-# Publica el sitio en GitHub Pages (rodrodr.github.io/luz/, D-21) en cada empuje a `main`, o a mano desde la pestaña
+# Publica el sitio en GitHub Pages (luz.parlaibero.es; antes rodrodr.github.io/luz/, D-21) en cada empuje a `main`, o a mano desde la pestaña
 # Actions. Compila como la publicación (STRICT=1: sin el catálogo de componentes y sin ningún pendiente) con los datos
 # ya exportados que están en el repositorio: el exportador y el corpus local no hacen falta aquí.
 name: Publicar en GitHub Pages
@@ -32,8 +32,8 @@ jobs:
         run: npm run build
         env:
           STRICT: '1'
-          SITE_URL: https://rodrodr.github.io
-          BASE_PATH: /luz
+          SITE_URL: https://luz.parlaibero.es
+          BASE_PATH: /
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

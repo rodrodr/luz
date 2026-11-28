@@ -7,7 +7,7 @@ import { LANGS, RUTAS } from './rutas';
 const HAY_INGLES = existsSync(new URL('../src/i18n/en.json', import.meta.url));
 
 /**
- * Humo: todas las rutas en las dos lenguas, más la raíz y el 404. Cada página responde, tiene UN h1 y un <main>, dice su
+ * Humo: todas las rutas en las dos lenguas, más la raíz (que lleva a /es/) y el 404. Cada página responde, tiene UN h1 y un <main>, dice su
  * lengua, no deja errores en la consola y cabe en el móvil: a 360 y a 375 px, en los DOS temas (peticiones/diseno.md
  * § 6), nada asoma por la derecha (cabecera incluida), y la cabecera va en dos filas sin menú hamburguesa.
  * El catálogo de componentes (/es/componentes/) también, salvo en publicación (STRICT=1), donde no se genera.
@@ -61,7 +61,11 @@ for (const { w, tema } of ANCHOS) {
         });
       }
     }
-    test('humo · raíz (selector de lengua)', async ({ page }) => { await revisa(page, '', 'es'); });
+    test('humo · raíz (lleva a la versión en español)', async ({ page }) => {
+      await page.goto('');
+      await expect(page).toHaveURL(/\/es\/$/);
+      await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+    });
     test('humo · catálogo de componentes', async ({ page }) => {
       test.skip(process.env.STRICT === '1', 'página de trabajo: no se genera en publicación');
       await revisa(page, 'es/componentes/', 'es');
