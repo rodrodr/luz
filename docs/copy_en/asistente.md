@@ -45,15 +45,10 @@ An AI assistant such as Claude can query the dataset for you. Write the question
 It does so through an open connector, `luz-mcp`. MCP is the standard that assistants use to call external tools. It works with Claude, ChatGPT desktop, Cursor, Antigravity, OpenCode and others.
 
 <!-- asistente.cabeza.rotulo -->
-In Claude Code, one line
-
-<!-- asistente.cabeza.codigo -->
-```bash
-claude mcp add luz -s user -- uvx luz-mcp
-```
+In Claude Desktop, with a double click
 
 <!-- asistente.cabeza.accion -->
-[See how to install it]
+[Download the extension] [See how to install it]
 
 ## 1 · What you can ask (`#pedir`)
 
@@ -157,7 +152,21 @@ It gathers the speeches of each network role and compares their vocabulary.
 Installing it
 
 <!-- asistente.instalar.entrada -->
-You need `uv`, a free Python installer. There is no code to download: the connector is on PyPI.
+In Claude Desktop, one file is all you need. Other programs need `uv`, a free Python installer.
+
+<!-- asistente.instalar.desktop.rotulo -->
+Claude Desktop, no terminal needed
+
+<!-- asistente.instalar.desktop -->
+1. Download the extension, for Mac or Windows.
+2. Double-click it. If nothing happens, drag it into the Claude window.
+3. Click ‘Install’ and ask your first question.
+
+<!-- asistente.instalar.desktop.accion -->
+[Download the extension]
+
+<!-- asistente.instalar.desktop.nota -->
+There is nothing else to install. To update it, download it again and open it. If you had already set up the connector by hand, remove that configuration first; otherwise it will appear twice. On an organisation’s account, the administrator may have to allow it.
 
 <!-- asistente.instalar.claude.rotulo -->
 Claude Code
@@ -176,7 +185,7 @@ codex mcp add luz -- uvx luz-mcp
 ```
 
 <!-- asistente.instalar.json.rotulo -->
-Claude Desktop, Cursor, Antigravity, Gemini CLI and most others
+Cursor, Antigravity, Gemini CLI and most others
 
 <!-- asistente.instalar.json -->
 ```json

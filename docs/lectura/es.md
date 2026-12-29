@@ -1213,19 +1213,14 @@ Un asistente de IA, como Claude, puede consultar la base por usted. Escriba la p
 <!-- asistente.entrada.2 -->
 Lo hace con un conector abierto, `luz-mcp`. MCP es el estándar con el que los asistentes usan herramientas externas. Funciona con Claude, ChatGPT de escritorio, Cursor, Antigravity, OpenCode y otros.
 
-> [nota de diseño] Cabecera a dos columnas: al margen, el bloque de instalación en una línea (`asistente.cabeza.*`) con
-> [Ver cómo instalarlo] → `#instalar`.
+> [nota de diseño] Cabecera a dos columnas: al margen, la descarga de la extensión de Claude Desktop (`asistente.cabeza.*`,
+> 29-12-2026; antes, la línea de Claude Code) y [Ver cómo instalarlo] → `#instalar`.
 
 <!-- asistente.cabeza.rotulo -->
-En Claude Code, una línea
-
-<!-- asistente.cabeza.codigo -->
-```bash
-claude mcp add luz -s user -- uvx luz-mcp
-```
+En Claude Desktop, con doble clic
 
 <!-- asistente.cabeza.accion -->
-[Ver cómo instalarlo]
+[Descargar la extensión] [Ver cómo instalarlo]
 
 ## 1 · Lo que puede pedirle (`#pedir`)
 
@@ -1329,7 +1324,21 @@ Reúne los discursos de cada papel en la red y compara su vocabulario.
 Instalarlo
 
 <!-- asistente.instalar.entrada -->
-Necesita `uv`, un instalador gratuito de Python. No hace falta descargar el código: el conector está en PyPI.
+En Claude Desktop basta con descargar un archivo. Los demás programas necesitan `uv`, un instalador gratuito de Python.
+
+<!-- asistente.instalar.desktop.rotulo -->
+Claude Desktop, sin Terminal
+
+<!-- asistente.instalar.desktop -->
+1. Descargue la extensión, para Mac o Windows.
+2. Ábrala con doble clic. Si no responde, arrástrela a la ventana de Claude.
+3. Pulse «Instalar» y haga su primera pregunta.
+
+<!-- asistente.instalar.desktop.accion -->
+[Descargar la extensión]
+
+<!-- asistente.instalar.desktop.nota -->
+No hace falta instalar nada más. Para actualizarla, descárguela otra vez y ábrala. Si ya tenía el conector configurado a mano, quite antes esa configuración: si no, aparecerá dos veces. En las cuentas de una organización, puede que tenga que autorizarla quien las administra.
 
 <!-- asistente.instalar.claude.rotulo -->
 Claude Code
@@ -1348,7 +1357,7 @@ codex mcp add luz -- uvx luz-mcp
 ```
 
 <!-- asistente.instalar.json.rotulo -->
-Claude Desktop, Cursor, Antigravity, Gemini CLI y la mayoría de los demás
+Cursor, Antigravity, Gemini CLI y la mayoría de los demás
 
 <!-- asistente.instalar.json -->
 ```json
@@ -1990,7 +1999,13 @@ Barras horizontales con los diez diputados que más palabras de habla suman en l
 Palabras de habla en el explorador, sin la Presidencia, sin sumarios ni documentos. Hablar mucho no es pesar mucho.
 
 <!-- fig.F05.datos -->
-Los datos de la figura traen a los 773 diputados que intervienen, etapa a etapa.
+Los datos de la figura traen a los 772 diputados que intervienen, etapa a etapa.
+
+<!-- fig.F05.leame.que_mide -->
+Las palabras de habla de cada diputado en cada etapa, sin la Presidencia, con su puesto. Una fila por diputado y etapa en oradores_etapa.csv; la figura enseña los diez primeros.
+
+<!-- fig.F05.leame.denominador -->
+Las palabras de habla de la etapa sin la Presidencia, incluidas las filas sin diputado. pct_etapa es palabras_habla_v3 dividido por ese total.
 
 > [nota de diseño] F05 va en la v3, así que la sección lleva NotaBases (↺ 13). El orden es fijo, por palabras; sin
 > conmutador. Los nombres, de la tabla de grafías (nunca el `rep_name` crudo).
@@ -2020,6 +2035,12 @@ Una tira al cien por cien, dividida por familias políticas, con la parte de las
 
 <!-- fig.F09.salvedad -->
 «Republicanos» mezcla posiciones de izquierda, centro y derecha. La ideología y la familia son las del partido.
+
+<!-- fig.F09.leame.que_mide -->
+Las palabras y las filas de cada familia política en cada etapa, sin la Presidencia, con los diputados que las suman. Una fila por familia y etapa en familias_etapa.csv.
+
+<!-- fig.F09.leame.denominador -->
+Las palabras, o las filas, de la etapa sin la Presidencia, incluidas las que no tienen familia. pct_palabras y pct_filas dividen por esos totales.
 
 <!-- fig.F09.salvedad.normalizacion -->
 Las familias siguen la normalización del explorador; la fusión de «Liberal» con «Liberales» está pendiente de revisión.
@@ -7079,6 +7100,9 @@ El texto sigue; aquí va solo su comienzo.
 <!-- fig.F20.salvedad -->
 La ideología de Campoamor es C porque es la de su partido, el radical.
 
+<!-- fig.F20.leame.denominador -->
+No hay denominador: son dos filas del CSV depositado, sin agregar.
+
 > [nota de diseño] F20 es una tabla ARIA clave–valor, dos columnas de datos (5423 · 5424). La definición de cada
 > columna **no se redacta aquí**: se reutiliza `datos.columnas.<columna>.definicion` (F32), para que las dos figuras
 > digan lo mismo. `fig.F20.nota.columna` es la plantilla de la nota (`⟦columna⟧`, `⟦definicion⟧` los pone la
@@ -7163,6 +7187,12 @@ Tras revisar a mano todas las filas y corregir 367 asignaciones.
 
 <!-- fig.F19.salvedad -->
 La diferencia de cinco entre etiquetas y filas no está documentada. Las páginas no están depositadas.
+
+<!-- fig.F19.leame.que_mide -->
+La cifra de cada paso, de los números del Diario a las filas con diputado, con su unidad, su base y su fuente. Una fila por cifra en pasos.csv.
+
+<!-- fig.F19.leame.denominador -->
+No hay denominador: son recuentos sueltos, uno o dos por paso. La columna base dice si la cifra sale del CSV depositado o de los archivos del proyecto.
 
 <!-- fig.F19.alt -->
 Cinco pasos en fila: los números del Diario, las páginas leídas, las fórmulas de orador, las filas y las filas con diputado identificado, cada uno con su cifra.

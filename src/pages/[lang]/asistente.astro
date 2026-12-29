@@ -43,8 +43,7 @@ const INSTALAR = ['claude', 'codex', 'json'];
   <CabezaPagina lang={lang} prefijo="asistente">
     <div class="cabeza-margen cabeza-instalar">
       <p class="asiento" set:html={L('cabeza.rotulo')} />
-      <Fragment set:html={C('cabeza.codigo')} />
-      <p class="botones" set:html={botones('cabeza.accion', [url(lang, `${PAGINAS.asistente}#instalar`)])} />
+      <p class="botones" set:html={botones('cabeza.accion', [ENLACES.luzExtension, url(lang, `${PAGINAS.asistente}#instalar`)])} />
     </div>
   </CabezaPagina>
 
@@ -87,12 +86,18 @@ const INSTALAR = ['claude', 'codex', 'json'];
         </div>
       </section>
 
-      <!-- 3 · Instalarlo: una línea para Claude Code; los demás programas; los datos -->
+      <!-- 3 · Instalarlo: la extensión de Claude Desktop; una línea para Claude Code; los demás programas; los datos -->
       <section class="seccion" id="instalar" aria-labelledby="instalar-titulo" style="view-timeline-name: --instalar">
         <div class="seccion-cuerpo">
           <h2 id="instalar-titulo" set:html={L('instalar.titulo')} />
           <p class="lede" set:html={L('instalar.entrada')} />
           <div class="instalar">
+            <div class="programa">
+              <h3 set:html={L('instalar.desktop.rotulo')} />
+              <Fragment set:html={B('instalar.desktop')} />
+              <p class="botones" set:html={botones('instalar.desktop.accion', [ENLACES.luzExtension]).replace('class="boton sec"', 'class="boton"')} />
+              <p set:html={L('instalar.desktop.nota')} />
+            </div>
             {INSTALAR.map((k) => (
               <div class="programa">
                 <h3 set:html={L(`instalar.${k}.rotulo`)} />
@@ -137,7 +142,6 @@ const INSTALAR = ['claude', 'codex', 'json'];
 </Base>
 
 <style>
-  .cabeza-instalar :global(pre) { margin: 0 0 var(--e3); font-size: .8rem; white-space: pre; }
   .cabeza-instalar .asiento { margin-bottom: .45rem; }
   .cabeza-instalar .botones { margin: 0; }
   @media (max-width: 63.99rem) { .cabeza-instalar { margin-top: var(--e5); max-width: 34rem; } }
@@ -147,6 +151,9 @@ const INSTALAR = ['claude', 'codex', 'json'];
   .grupo h3, .programa h3 { margin: 0 0 .6rem; font-size: var(--fs-h3); }
   .grupo :global(ul) { margin: 0; padding-left: 1.1rem; }
   .grupo :global(li) { margin-bottom: .45em; }
+  .programa :global(ol) { margin: 0 0 var(--e4); padding-left: 1.3rem; }
+  .programa :global(li) { margin-bottom: .45em; }
+  .programa .botones { margin: 0 0 var(--e4); }
   .programa :global(pre) { margin: 0; white-space: pre; }
   @media (min-width: 64rem) {
     .asistente .seccion-cuerpo > :is(.grupos, .ejemplos) { grid-column: 1 / -1; }

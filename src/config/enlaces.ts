@@ -19,6 +19,8 @@ export const ENLACES = {
   afinidadesDiputados: 'https://afinidades.parlaibero.es/#diputados',
   /** El conector MCP (`luz-mcp`): su código y su paquete. Página «Preguntar con IA» (08-11-2026). */
   luzTools: 'https://github.com/rodrodr/luz-tools',
+  /** La extensión de Claude Desktop, siempre la de la última release: toda release de luz-tools debe llevar el archivo. */
+  luzExtension: 'https://github.com/rodrodr/luz-tools/releases/latest/download/Luz-y-Taquigrafos.mcpb',
   luzMcpPypi: 'https://pypi.org/project/luz-mcp/',
   /** Proyecto hermano, distinto (pie). */
   parlaibero: 'https://parlaibero.es/',

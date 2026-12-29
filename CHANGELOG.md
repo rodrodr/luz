@@ -1,5 +1,10 @@
 # Cambios · Luz y Taquígrafos (sitio)
 
+## 29-12-2026 · «Preguntar con IA»: la extensión de Claude Desktop
+
+- La cabecera y «Instalarlo» empiezan por la extensión `.mcpb`, que se instala con doble clic y sin Terminal. Claude Code
+  y los demás programas van después. El botón enlaza a la última release de `luz-tools`.
+
 ## 08-11-2026 · Publicado en GitHub Pages
 
 - El repositorio `luz_site` pasa a llamarse `luz` (D-21): el sitio vive en `rodrodr.github.io/luz/`, la dirección que ya

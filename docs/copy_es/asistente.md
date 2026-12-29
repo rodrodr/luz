@@ -55,19 +55,14 @@ Un asistente de IA, como Claude, puede consultar la base por usted. Escriba la p
 <!-- asistente.entrada.2 -->
 Lo hace con un conector abierto, `luz-mcp`. MCP es el estándar con el que los asistentes usan herramientas externas. Funciona con Claude, ChatGPT de escritorio, Cursor, Antigravity, OpenCode y otros.
 
-> [nota de diseño] Cabecera a dos columnas: al margen, el bloque de instalación en una línea (`asistente.cabeza.*`) con
-> [Ver cómo instalarlo] → `#instalar`.
+> [nota de diseño] Cabecera a dos columnas: al margen, la descarga de la extensión de Claude Desktop (`asistente.cabeza.*`,
+> 29-12-2026; antes, la línea de Claude Code) y [Ver cómo instalarlo] → `#instalar`.
 
 <!-- asistente.cabeza.rotulo -->
-En Claude Code, una línea
-
-<!-- asistente.cabeza.codigo -->
-```bash
-claude mcp add luz -s user -- uvx luz-mcp
-```
+En Claude Desktop, con doble clic
 
 <!-- asistente.cabeza.accion -->
-[Ver cómo instalarlo]
+[Descargar la extensión] [Ver cómo instalarlo]
 
 ## 1 · Lo que puede pedirle (`#pedir`)
 
@@ -171,7 +166,21 @@ Reúne los discursos de cada papel en la red y compara su vocabulario.
 Instalarlo
 
 <!-- asistente.instalar.entrada -->
-Necesita `uv`, un instalador gratuito de Python. No hace falta descargar el código: el conector está en PyPI.
+En Claude Desktop basta con descargar un archivo. Los demás programas necesitan `uv`, un instalador gratuito de Python.
+
+<!-- asistente.instalar.desktop.rotulo -->
+Claude Desktop, sin Terminal
+
+<!-- asistente.instalar.desktop -->
+1. Descargue la extensión, para Mac o Windows.
+2. Ábrala con doble clic. Si no responde, arrástrela a la ventana de Claude.
+3. Pulse «Instalar» y haga su primera pregunta.
+
+<!-- asistente.instalar.desktop.accion -->
+[Descargar la extensión]
+
+<!-- asistente.instalar.desktop.nota -->
+No hace falta instalar nada más. Para actualizarla, descárguela otra vez y ábrala. Si ya tenía el conector configurado a mano, quite antes esa configuración: si no, aparecerá dos veces. En las cuentas de una organización, puede que tenga que autorizarla quien las administra.
 
 <!-- asistente.instalar.claude.rotulo -->
 Claude Code
@@ -190,7 +199,7 @@ codex mcp add luz -- uvx luz-mcp
 ```
 
 <!-- asistente.instalar.json.rotulo -->
-Claude Desktop, Cursor, Antigravity, Gemini CLI y la mayoría de los demás
+Cursor, Antigravity, Gemini CLI y la mayoría de los demás
 
 <!-- asistente.instalar.json -->
 ```json
